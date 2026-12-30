@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Merry Christmas, Sahana</title>
+<meta name="claude:search" content="An interactive Christmas card: a decorated tree with wrapped presents, a red panda, a bunny and a bouquet of pink azaleas. Tap a present and pull its ribbon to unwrap a photo and a note; one holds a star map of a real night sky. Deep red room, green tree, cream lettering.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Instrument+Sans:wght@400;600&display=swap">
+<style>
+:root{--red:#7F1A1C;--mint:#7B925E;--snow:#FCF1DB;--pine:#192B23;--cocoa:#563A25;
+  --serif:"Instrument Serif","Iowan Old Style",Georgia,serif}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;color-scheme:dark;background:var(--cocoa);color:var(--snow);font:17px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font:400 44px/1.05 var(--serif);margin:0;text-wrap:balance}
+p{margin:0}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--snow);outline-offset:4px;border-radius:4px}
+
+/* the room */
+main{position:relative;min-height:100%;display:flex;flex-direction:column;align-items:center;overflow:clip;
+  --floor:min(98vw + 40px,640px);
+  background:linear-gradient(var(--cocoa),#3f2a1a) bottom/100% var(--floor) no-repeat,
+    linear-gradient(#651315,#651315) 0 calc(100% - var(--floor))/100% 16px no-repeat,
+    repeating-linear-gradient(90deg,var(--red) 0 44px,#76171a 44px 88px)}
+header{text-align:center;padding:26px 20px 0;max-width:620px;position:relative;z-index:2}
+header p{margin-top:8px;text-wrap:balance}
+#tree{flex:1 1 300px;min-height:300px;width:100%;margin-top:6px;display:block;overflow:visible}
+#floor{position:relative;z-index:2;display:grid;grid-template:"panda azaleas bunny" auto "gifts gifts gifts" auto/1.1fr .95fr 1fr;gap:6px 10px;width:min(100% - 24px,600px);margin:-54px auto 14px;align-items:end}
+#floor>svg{display:block;width:100%;overflow:visible}
+#panda{grid-area:panda}#azaleas{grid-area:azaleas}#bunny{grid-area:bunny}
+#gifts{grid-area:gifts;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px 10px;align-items:end}
+.gift{display:block;transition:transform .2s}
+.gift:hover{transform:translateY(-6px) rotate(-1.5deg)}
+.gift svg,#box svg{display:block;width:100%;overflow:visible}
+#count{padding-bottom:20px;font-weight:600}
+@media(min-width:900px){
+  header{position:absolute;left:5vw;top:13vh;width:29vw;text-align:left;padding:0}
+  h1{font-size:clamp(52px,5.6vw,88px)}
+  header p{margin-top:18px;font-size:19px}
+  #tree{margin-top:14px}
+  main{--floor:270px}
+  #floor{grid-template:"panda gifts azaleas bunny" auto/minmax(0,1.6fr) minmax(0,5.6fr) minmax(0,1.15fr) minmax(0,1.35fr);width:min(94vw,1240px);margin-top:-46px;gap:16px}
+  #gifts{grid-template-columns:repeat(6,minmax(0,1fr));gap:2px 14px}
+}
+.bulb{fill:#40512f}
+.bulb.on{fill:var(--snow)}
+.halo{fill:var(--snow);opacity:0}
+.halo.on{opacity:.22}
+.bulb,.halo{transition:fill .5s,opacity .5s}
+#star{fill:#a9a287;transition:fill 1s}#star.on{fill:var(--snow)}
+#rays{opacity:0;transition:opacity 1.4s}#rays.on{opacity:.2}
+
+/* box parts: used small under the tree and large when unwrapping */
+.lid,.bow,.band-v{transition:transform .6s cubic-bezier(.3,.9,.4,1),opacity .5s;transform-box:fill-box;transform-origin:50% 100%}
+.untied .bow{transform:translateY(-34px) rotate(24deg) scale(.7);opacity:0}
+.untied .band-v{transform:scaleY(0);opacity:0}
+.off .lid{transform:translate(46%,-60px) rotate(38deg);opacity:0}
+.gift.open .bow,.gift.open .band-v{display:none}
+.gift.open .lid{transform:translate(8%,-9px) rotate(9deg)}
+
+/* unwrapping */
+dialog{border:0;padding:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;background:var(--pine);color:var(--snow);overflow:auto}
+#stage{min-height:100%;display:grid;place-items:center;padding:72px 20px 48px}
+#close{position:fixed;z-index:3;top:14px;right:16px;min-height:44px;padding:0 18px;border-radius:22px;background:var(--snow);color:var(--pine);font-weight:600}
+#box{width:min(64vw,300px);text-align:center}
+#box:focus-visible{outline:0}#box:focus-visible span{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
+#box span{display:block;margin-top:26px;font:400 30px/1.1 var(--serif)}
+#box:not(.untied) svg{animation:sway 2.4s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes sway{0%,70%,100%{transform:none}78%{transform:rotate(-2.5deg)}86%{transform:rotate(2.5deg)}94%{transform:rotate(-1deg)}}
+#card{display:grid;gap:26px;width:min(100%,430px);background:var(--snow);color:var(--pine);padding:16px 16px 30px;animation:rise .6s cubic-bezier(.2,.8,.3,1)}
+@keyframes rise{from{transform:translateY(60px);opacity:0}}
+[hidden]{display:none!important}
+#card img,#card canvas{display:block;width:100%}
+figure{margin:0}
+figcaption{margin-top:10px;font-size:15px;text-align:center}
+.note{padding:0 8px}
+.note h2{color:var(--red);margin-bottom:16px;font-size:38px}
+.note p+p{margin-top:.9em}
+.blank{display:inline-block;min-width:4.5em;border-bottom:2px solid currentColor;line-height:1}
+.need{aspect-ratio:1;display:grid;place-items:center;text-align:center;padding:24px;background:var(--mint);color:var(--pine);font-weight:600;overflow-wrap:anywhere}
+#card.sky{background:none;color:var(--snow);width:min(100%,560px);padding:0}
+.sky .note h2{color:var(--snow)}
+@media(min-width:800px){
+  #card{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);width:min(100%,980px);gap:36px;align-items:center;padding:20px 32px 20px 20px}
+  #card.sky{width:min(100%,1160px);grid-template-columns:minmax(0,min(62vw,82vh)) minmax(260px,1fr)}
+}
+body:has(#draft:not([hidden])) main{padding-bottom:36px}
+#draft{position:fixed;z-index:5;left:0;right:0;bottom:0;background:var(--snow);color:var(--pine);font-size:14px;text-align:center;padding:6px 12px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="papers"></defs></svg>
+<main>
+  <header><h1 id="title"></h1><p id="intro"></p></header>
+  <svg id="tree" viewBox="0 0 400 440" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Christmas tree with a Milk and Mocha snow globe ornament"></svg>
+  <div id="floor">
+    <svg id="panda" viewBox="0 0 172 180" role="img" aria-label="Red panda holding a present"></svg>
+    <svg id="azaleas" viewBox="0 0 150 180" role="img" aria-label="Bouquet of pink azaleas"></svg>
+    <svg id="bunny" viewBox="0 0 160 180" role="img" aria-label="Bunny holding a present"></svg>
+    <div id="gifts"></div>
+  </div>
+  <p id="count" aria-live="polite"></p>
+</main>
+<dialog id="dlg" aria-label="Present">
+  <button id="close" type="button">Back to the tree</button>
+  <div id="stage">
+    <button id="box" type="button"></button>
+    <article id="card" hidden><figure id="fig"></figure><div class="note"><h2 id="name" tabindex="-1"></h2><div id="text"></div></div></article>
+  </div>
+</dialog>
+<p id="draft" hidden></p>
+
+<script src="gifts.js"></script>
+<script src="sky/astronomy.js"></script>
+<script src="sky/stars.js"></script>
+<script src="sky/sky.js"></script>
+<script src="page.js"></script>
+</body>
+</html>
